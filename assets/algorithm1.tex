@@ -1,0 +1,31 @@
+% Compile with Tectonic and convert the cropped page to SVG with text as paths.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,algorithm,algpseudocode}
+\usepackage[paperwidth=450pt,paperheight=420pt,margin=12pt]{geometry}
+\pagestyle{empty}
+\floatname{algorithm}{Algorithm}
+\algrenewcommand\algorithmicrequire{\textbf{Input}}
+\algrenewcommand\algorithmicensure{\textbf{Output}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1\hspace{0.35em}}
+\algrenewcommand\algorithmicindent{1.55em}
+\begin{document}
+\begin{algorithm}[H]
+\caption{UMOD with adaptive preference angles}
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}
+\Require Objective function $F$, population size $K$, evaluation limits $b_1 < \cdots < b_T = B$
+\Ensure Final solutions $X$ and their observed objective vectors $Y$
+\State Sample $K$ solutions $X$, evaluate $Y \gets F(X)$, and initialize angles $\Theta$.
+\For{$t=1,\ldots,T$}
+  \State Convert $\Theta$ to weight vectors and rebuild the MOEA/D neighborhoods.
+  \State Evolve $(X,Y)$ with MOEA/D until the evaluation count reaches $b_t$.
+  \If{$t < T$}
+    \State Fit $\widehat F$ to the observed pairs $(\theta_i,y_i)_{i=1}^K$.
+    \State Use projected Adam to maximize $\min_{i \ne j}\|\widehat F(\theta_i)-\widehat F(\theta_j)\|_2$ over $\Theta$.
+    \State Keep the best $\Theta$ seen during the update, including its initial value.
+  \EndIf
+\EndFor
+\State \Return $(X,Y)$
+\end{algorithmic}
+\end{algorithm}
+\end{document}

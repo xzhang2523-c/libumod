@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="title">
+  <title id="title">LibUMOD • eleven equally spaced points forming a U</title>
+  <rect width="240" height="240" rx="46" fill="#050937"/>
+  <g fill="#47F2CC">
+    <circle cx="70.82479885" cy="51.29006108" r="13.3"/>
+    <circle cx="70.82479885" cy="84.29006108" r="13.3"/>
+    <circle cx="70.82479885" cy="117.29006108" r="13.3"/>
+    <circle cx="70.82479885" cy="150.29006108" r="13.3"/>
+    <circle cx="88.79788701" cy="177.96618982" r="13.3"/>
+    <circle cx="120.00000000" cy="188.70993892" r="13.3"/>
+    <circle cx="151.20211299" cy="177.96618982" r="13.3"/>
+    <circle cx="169.17520115" cy="150.29006108" r="13.3"/>
+    <circle cx="169.17520115" cy="117.29006108" r="13.3"/>
+    <circle cx="169.17520115" cy="84.29006108" r="13.3"/>
+    <circle cx="169.17520115" cy="51.29006108" r="13.3"/>
+  </g>
+</svg>
